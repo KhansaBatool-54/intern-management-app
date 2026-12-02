@@ -2,10 +2,14 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 
-const String _baseUrl = String.fromEnvironment(
-  'API_BASE_URL',
-  defaultValue: 'https://intern-management-app-gws.vercel.app/api',
-);
+// ─── Base URL ─────────────────────────────────────────────────────────────────
+// Android emulator uses 10.0.2.2 to reach the host machine's localhost.
+// iOS simulator / web / desktop uses 127.0.0.1.
+const String _baseUrl = 'https://intern-management-app-production.up.railway.app/api';
+
+// Helper: swap the constant above if you run on a physical device or web:
+// Physical device → use your PC's local IP, e.g. 'http://192.168.1.10:3000/api'
+// Web / Desktop   → 'http://127.0.0.1:3000/api'
 
 class ApiService {
   // Singleton
