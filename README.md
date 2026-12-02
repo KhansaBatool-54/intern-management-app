@@ -15,3 +15,22 @@ A few resources to get you started if this is your first Flutter project:
 For help getting started with Flutter development, view the
 [online documentation](https://docs.flutter.dev/), which offers tutorials,
 samples, guidance on mobile development, and a full API reference.
+
+## Run and build for web
+
+The app uses `https://intern-management-app-gws.vercel.app/api` by default.
+Run locally with:
+
+```powershell
+flutter run -d chrome
+```
+
+For another API host, pass its base URL at build/run time:
+
+```powershell
+flutter run -d chrome --dart-define=API_BASE_URL=https://your-api.example.com/api
+flutter build web --release
+```
+
+The web build is generated in `build/web`. Set `API_BASE_URL` as a
+`--dart-define` on the build command if the API host differs from the default.
