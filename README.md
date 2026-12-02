@@ -34,3 +34,10 @@ flutter build web --release
 
 The web build is generated in `build/web`. Set `API_BASE_URL` as a
 `--dart-define` on the build command if the API host differs from the default.
+
+## Deploy to Netlify
+
+The root `netlify.toml` installs Flutter 3.41.7, builds the web app, and
+publishes `build/web`. Netlify can build automatically on each push. If the
+backend URL differs, set the Netlify environment variable `API_BASE_URL` to
+the public API base URL, including `/api`.
