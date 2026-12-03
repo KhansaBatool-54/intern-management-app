@@ -89,25 +89,37 @@ class _DashboardScreenState extends State<DashboardScreen> {
             const SizedBox(height: 24),
             const SectionHeader(title: 'Overview'),
             const SizedBox(height: 14),
-            GridView.builder(
-              shrinkWrap: true,
-              physics: const NeverScrollableScrollPhysics(),
-              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: 2,
-                crossAxisSpacing: 12,
-                mainAxisSpacing: 12,
-                childAspectRatio: 1.4,
-              ),
-              itemCount: statCards.length,
-              itemBuilder: (_, i) {
-                final c = statCards[i];
-                return StatCard(
-                  title: c['title'] as String,
-                  value: c['value'] as String,
-                  percentage: c['percentage'] as double,
-                  isUp: c['isUp'] as bool,
-                  icon: c['icon'] as IconData,
-                  gradientColors: c['colors'] as List<Color>,
+            LayoutBuilder(
+              builder: (context, constraints) {
+                final columns = constraints.maxWidth >= 1200
+                    ? 4
+                    : constraints.maxWidth >= 800
+                        ? 3
+                        : constraints.maxWidth >= 560
+                            ? 2
+                            : 1;
+
+                return GridView.builder(
+                  shrinkWrap: true,
+                  physics: const NeverScrollableScrollPhysics(),
+                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: columns,
+                    crossAxisSpacing: 12,
+                    mainAxisSpacing: 12,
+                    childAspectRatio: columns == 1 ? 2.5 : 1.6,
+                  ),
+                  itemCount: statCards.length,
+                  itemBuilder: (_, i) {
+                    final c = statCards[i];
+                    return StatCard(
+                      title: c['title'] as String,
+                      value: c['value'] as String,
+                      percentage: c['percentage'] as double,
+                      isUp: c['isUp'] as bool,
+                      icon: c['icon'] as IconData,
+                      gradientColors: c['colors'] as List<Color>,
+                    );
+                  },
                 );
               },
             ),
