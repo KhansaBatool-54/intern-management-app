@@ -63,16 +63,36 @@ class _ReportsScreenState extends State<ReportsScreen> {
               onTabSelected: (i) => setState(() => _selectedTab = i),
             ),
             const SizedBox(height: 20),
-            GridView.builder(
-              shrinkWrap: true,
-              physics: const NeverScrollableScrollPhysics(),
-              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: 2, crossAxisSpacing: 12, mainAxisSpacing: 12, childAspectRatio: 1.5,
-              ),
-              itemCount: _summaryData.length,
-              itemBuilder: (ctx, i) {
-                final s = _summaryData[i];
-                return SummaryCard(title: s['title'], value: s['value'], icon: s['icon'], color: s['color']);
+            LayoutBuilder(
+              builder: (context, constraints) {
+                final columns = constraints.maxWidth >= 1200
+                    ? 4
+                    : constraints.maxWidth >= 800
+                        ? 3
+                        : constraints.maxWidth >= 560
+                            ? 2
+                            : 1;
+
+                return GridView.builder(
+                  shrinkWrap: true,
+                  physics: const NeverScrollableScrollPhysics(),
+                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: columns,
+                    crossAxisSpacing: 12,
+                    mainAxisSpacing: 12,
+                    mainAxisExtent: 132,
+                  ),
+                  itemCount: _summaryData.length,
+                  itemBuilder: (ctx, i) {
+                    final s = _summaryData[i];
+                    return SummaryCard(
+                      title: s['title'],
+                      value: s['value'],
+                      icon: s['icon'],
+                      color: s['color'],
+                    );
+                  },
+                );
               },
             ),
             const SizedBox(height: 28),

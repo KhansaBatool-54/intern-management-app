@@ -106,7 +106,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     crossAxisCount: columns,
                     crossAxisSpacing: 12,
                     mainAxisSpacing: 12,
-                    mainAxisExtent: 150,
+                    mainAxisExtent: 132,
                   ),
                   itemCount: statCards.length,
                   itemBuilder: (_, i) {
